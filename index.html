@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine Day Jiyaa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    background: #ffe6f0;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    padding: 40px;
+}
+h1 {
+    color: #ff0066;
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #ffb3d9;
+}
+p {
+    font-size: 1.4em;
+    margin: 15px 0;
+}
+button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.yes {background: #ff4d88; color:white;}
+.no {background: #999; color:white;}
+.next {background: #ff80b3; color:white;}
+img {
+    width: 280px;
+    margin-top: 20px;
+}
+audio {display:none;}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Happy Valentine Day Jiyaa 💖</h1>
+
+<div id="content">
+    <button class="next" onclick="startValentine()">Next 💌</button>
+</div>
+
+<!-- Background music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const content = document.getElementById("content");
+
+// Stable public cat images
+const catFlower = "https://i.postimg.cc/Yq1b9P2Y/cat-flower.png";
+const catBat = "https://i.postimg.cc/3xC9M3vQ/cat-bat.png";
+
+// State tracking
+let step = 0; // 0=initial, 1=valentine, 2=gift, 3=prayers, 4=final
+
+// Step 1: Will you be my Valentine?
+function startValentine() {
+    step = 1;
+    content.innerHTML = `
+        <p style="font-weight:bold; font-size:1.8em;">Will you be my Valentine?</p>
+        <button class="yes" onclick="valentineYes()">YES</button>
+        <button class="no" onclick="valentineNo()">NO</button>
+    `;
+}
+
+// YES click
+function valentineYes() {
+    content.innerHTML = `
+        <img src="${catFlower}" alt="Cat with flower">
+        <p style="font-size:1.5em;">Aww I lovee youu chuzzii 😘</p>
+        <button class="next" onclick="giftQuestion()">Next 💖</button>
+    `;
+}
+
+// NO click
+function valentineNo() {
+    content.innerHTML = `
+        <img src="${catBat}" alt="Cat with bat">
+        <p style="font-size:1.5em;">Whyy noo? 🔪</p>
+        <p style="font-size:1.3em;">Chalo wapis chalo & say YES! 😅</p>
+        <button class="yes" onclick="valentineYes()">Go Back YES</button>
+    `;
+}
+
+// Step 2: Gift question
+function giftQuestion() {
+    step = 2;
+    content.innerHTML = `
+        <p style="font-weight:bold; font-size:1.8em;">Do you want a gift? 🎁</p>
+        <button class="yes" onclick="giftYes()">YES</button>
+        <button class="no" onclick="giftNo()">NO</button>
+    `;
+}
+
+// Gift YES
+function giftYes() {
+    content.innerHTML = `
+        <img src="${catFlower}" alt="Cat with flower">
+        <p style="font-size:1.5em;">Aww I am your gift hehe ❤️</p>
+        <button class="next" onclick="prayers()">Next 🙏</button>
+    `;
+}
+
+// Gift NO
+function giftNo() {
+    content.innerHTML = `
+        <img src="${catBat}" alt="Cat with bat">
+        <p style="font-size:1.5em;">Nooo 😭</p>
+        <p style="font-size:1.3em;">Go back & say YES quickly!</p>
+        <button class="yes" onclick="giftYes()">YES</button>
+    `;
+}
+
+// Step 3: Prayers / Wishes
+function prayers() {
+    step = 3;
+    content.innerHTML = `
+        <p style="font-size:1.4em;">
+        May Allah keep us always happy & together,<br>
+        help us succeed in life and stay in love forever. 🤲
+        </p>
+        <button class="next" onclick="finalMessage()">Next 💌</button>
+    `;
+}
+
+// Step 4: Final thank you / love message
+function finalMessage() {
+    step = 4;
+    content.innerHTML = `
+        <p style="font-weight:bold; font-size:1.6em;">
+        Thank you so much for coming into my life.<br>
+        I lovee youu Jiyaa 💖 Muwahh 😘
+        </p>
+        <button class="next" onclick="closePage()">End 💖</button>
+    `;
+}
+
+// Close page
+function closePage() {
+    alert("I lovee youu Jiyaa 💖 Muwahh 😘");
+    window.open('', '_self').close(); // May work in some browsers
+}
+</script>
+
+</body>
+</html>
